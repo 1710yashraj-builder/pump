@@ -1,0 +1,14 @@
+{
+  "name": "Dhandho Pump",
+  "install": "python3 --version",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "ROOT=\"$(pwd)\"; mkdir -p /tmp/pump-serve && ln -sfn \"$ROOT\" /tmp/pump-serve/pump && cd /tmp/pump-serve && exec python3 -m http.server 8000",
+      "description": "Serves the built Dhandho Pump static site at http://localhost:8000/pump/"
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 8000 }
+  ]
+}
